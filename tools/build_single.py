@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bundle Main.dc.html into one self-contained HTML file (scripts and images inlined).
+"""Bundle index.html into one self-contained HTML file (scripts and images inlined).
 
 Usage: python3 tools/build_single.py [output_path]   (default: dist/index.html)
 """
@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist" / "index.html"
 
-html = (ROOT / "Main.dc.html").read_text(encoding="utf-8")
+html = (ROOT / "index.html").read_text(encoding="utf-8")
 
 # 1. Inline external local scripts.
 def inline_script(m):
