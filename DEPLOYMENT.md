@@ -12,36 +12,35 @@ learned getting here. The same steps apply to the subsidiary sites.
 `volnaytx.com` itself still serves the old Wix editor site. Its DNS is managed
 in Wix (Wix nameservers) and its email runs on Microsoft 365.
 
-### Subsidiary sites (prepared, not live)
+### Subsidiary sites (public on github.io for team review; no domain yet)
 
-| Site | Repo (private, Pages off) | Local folder | Domain |
-| --- | --- | --- | --- |
-| Armyla | `outout/armyla-site` | `armyla-site/` | to be decided |
-| Envira | `outout/envira-site` | `envira-site/` | to be decided |
-| Trutina | `outout/trutina-site` | `trutina-site/` | to be decided |
+| Site | Repo (public, Pages on) | Address today | Local folder | Domain |
+| --- | --- | --- | --- | --- |
+| Armyla | `outout/armyla-site` | https://outout.github.io/armyla-site/ | `armyla-site/` | to be decided |
+| Envira | `outout/envira-site` | https://outout.github.io/envira-site/ | `envira-site/` | to be decided |
+| Trutina | `outout/trutina-site` | https://outout.github.io/trutina-site/ | `trutina-site/` | to be decided |
 
-Each local folder is its own git repo and is ignored by the Volnay repo. A
+Made public on 2026-11-30 so the team can review before any DNS change. Each
+local folder is its own git repo and is ignored by the Volnay repo. A
 `.gitignore` allow-list lets in only `index.html`, `thanks.html`, `assets/` and
 `.nojekyll`, so spreadsheets, guides, AI images and drafts in the same folder
-never reach GitHub. Their details are not public yet: nothing goes live without
-team approval.
+never reach GitHub. Updating a site: edit in its folder, commit, push.
 
-**Going live (per site, after approval):**
+Contact forms: Envira, Trutina and Armyla forms open the visitor's mail app
+with the message filled in, so they work on any host. (Armyla's form was a
+Netlify form posting to `/thanks.html`; GitHub Pages can't receive posts, so it
+was switched to the same approach.)
 
-1. Make the repo public: `gh repo edit outout/<repo> --visibility public --accept-visibility-change-consequences`
-   (free GitHub Pages needs a public repo; the site is public the moment Pages is on).
-2. Turn on Pages from `main`, root:
-   `gh api -X POST repos/outout/<repo>/pages -f 'source[branch]=main' -f 'source[path]=/'`
-3. In the site folder, in the same sitting as the DNS change: `../tools/domain.sh on www.<domain>`
-4. At the domain's DNS provider: `www` CNAME → `outout.github.io`, `@` A records
-   → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. Leave MX/TXT (email) records alone.
-5. Enforce HTTPS once the certificate is issued, then check the site and email.
+**Going live on a domain (per site, after approval):**
 
-**Known issue before go-live:** the Armyla contact form posts to `/thanks.html`
-(a Netlify-style form). GitHub Pages can't receive form posts, so it needs the
-same treatment as the Volnay form (formsubmit.co or a mailto fallback). Envira
-and Trutina forms open the visitor's mail app and work anywhere. Armyla's
-`href="/"` links only work once it has its own domain.
+1. In the site folder, in the same sitting as the DNS change: `../tools/domain.sh on www.<domain>`
+2. At the domain's DNS provider: `www` CNAME → `outout.github.io`, `@` A records
+   → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+   Leave MX/TXT (email) records alone.
+3. Enforce HTTPS once the certificate is issued, then check the site and email.
+
+To take a site offline again: `gh api -X DELETE repos/outout/<repo>/pages`, and
+optionally `gh repo edit outout/<repo> --visibility private --accept-visibility-change-consequences`.
 
 ## Going live on the domain (when approved)
 
@@ -95,6 +94,18 @@ Edit, commit, push to `main`. GitHub Pages rebuilds in about a minute.
 
 ## Lessons learned
 
+- **Rewriting history doesn't fully erase it on GitHub.** On 2026-11-30 the
+  Volnay repo's history was squashed into one commit and force-pushed (a full
+  backup bundle was kept locally). The old commits vanish from the branch but
+  stay reachable at `github.com/outout/VolnayWebsite/commit/<id>` for anyone who
+  knows the ID, until GitHub Support purges them or the repo is deleted and
+  recreated.
+- **`index.html` is the page.** It used to forward to `Main.dc.html`, which
+  changed the address in the browser. Now the page itself is `index.html` and
+  `Main.dc.html` forwards to it for old links.
+- **A browser can cache GitHub's permanent redirect.** After the custom domain
+  is removed, a browser that saw the redirect may keep sending you to the
+  domain. A private window or clearing the site's data fixes it.
 - **GitHub commits on your behalf.** Removing a custom domain in the Pages
   settings makes GitHub commit "Delete CNAME" to `main`. Pull before pushing
   (`tools/domain.sh` does this).
