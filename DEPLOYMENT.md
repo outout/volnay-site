@@ -7,7 +7,7 @@ learned getting here. The same steps apply to the subsidiary sites.
 
 | Site | Hosting | Address today | Custom domain |
 | --- | --- | --- | --- |
-| Volnay | GitHub Pages, repo `outout/VolnayWebsite`, branch `main`, root folder | https://outout.github.io/VolnayWebsite/ | `www.volnaytx.com`, switched off until the team approves |
+| Volnay | GitHub Pages, repo `outout/volnay-site`, branch `main`, root folder | https://outout.github.io/volnay-site/ | `www.volnaytx.com`, switched off until the team approves |
 
 `volnaytx.com` itself still serves the old Wix editor site. Its DNS is managed
 in Wix (Wix nameservers) and its email runs on Microsoft 365.
@@ -66,7 +66,7 @@ address redirects to it, so the site is unreachable until DNS points at GitHub.
 4. **Leave the email records alone** (see below), then check they are still there.
 5. **HTTPS:** when GitHub has issued the certificate (minutes to an hour), tick
    "Enforce HTTPS" under the repo's Settings → Pages, or run
-   `gh api -X PUT repos/outout/VolnayWebsite/pages -F https_enforced=true`.
+   `gh api -X PUT repos/outout/volnay-site/pages -F https_enforced=true`.
 6. **Check:** `https://www.volnaytx.com/` and `https://volnaytx.com/` both show
    the new site, and mail still arrives.
 
@@ -100,6 +100,12 @@ Edit, commit, push to `main`. GitHub Pages rebuilds in about a minute.
   stay reachable at `github.com/outout/VolnayWebsite/commit/<id>` for anyone who
   knows the ID, until GitHub Support purges them or the repo is deleted and
   recreated.
+- **Moved to a fresh repo.** Later that day the site moved to the new repo
+  `outout/volnay-site` (address `https://outout.github.io/volnay-site/`). The
+  old repo `outout/VolnayWebsite` was kept, with GitHub Pages switched off, so
+  `https://outout.github.io/VolnayWebsite/` no longer serves anything. Its old
+  commits are still in that repo; deleting it would need the `delete_repo`
+  permission (`gh auth refresh -h github.com -s delete_repo`).
 - **`index.html` is the page.** It used to forward to `Main.dc.html`, which
   changed the address in the browser. Now the page itself is `index.html` and
   `Main.dc.html` forwards to it for old links.
