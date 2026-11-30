@@ -102,10 +102,10 @@ Edit, commit, push to `main`. GitHub Pages rebuilds in about a minute.
   recreated.
 - **Moved to a fresh repo.** Later that day the site moved to the new repo
   `outout/volnay-site` (address `https://outout.github.io/volnay-site/`). The
-  old repo `outout/VolnayWebsite` was kept, with GitHub Pages switched off, so
-  `https://outout.github.io/VolnayWebsite/` no longer serves anything. Its old
-  commits are still in that repo; deleting it would need the `delete_repo`
-  permission (`gh auth refresh -h github.com -s delete_repo`).
+  old repo `outout/VolnayWebsite` was kept but made private, with GitHub Pages
+  switched off, so `https://outout.github.io/VolnayWebsite/` no longer serves
+  anything and its old commits are no longer publicly visible. Deleting it would
+  need the `delete_repo` permission (`gh auth refresh -h github.com -s delete_repo`).
 - **`index.html` is the page.** It used to forward to `Main.dc.html`, which
   changed the address in the browser. Now the page itself is `index.html` and
   `Main.dc.html` forwards to it for old links.
