@@ -85,6 +85,10 @@ CNAME leaves email untouched. These must stay exactly as they are:
 | TXT | `@` | `MS=ms75830427` (Microsoft domain verification) |
 | CNAME | `_dmarc` | `_dmarc.wixemails.com` |
 
+The `@` TXT record also holds two `anthropic-domain-verification-…` values
+(Claude Team domain verification, added 2026-11-30). They can be removed now
+that `volnaytx.com` is verified, but they do no harm.
+
 Email breaks only if these are deleted or edited, or if the nameservers move
 away from Wix without copying them over first.
 
@@ -132,5 +136,11 @@ Edit, commit, push to `main`. GitHub Pages rebuilds in about a minute.
   scripts and images, for hosts that take one file. When inlining scripts, the
   text `<!--`, `<script` and `<x-dc` inside them must be escaped, or the page
   breaks (`support.js` re-reads the page source and takes the first `<x-dc`).
+- **Verify the email domain, not `www`.** Services that verify by DNS (Claude
+  Team, Google, Microsoft) need the bare domain `volnaytx.com`, because that is
+  what email addresses use. A TXT record can't go on `www` anyway: `www` is a
+  CNAME, and a CNAME can't share its name with any other record. In Wix, all
+  TXT values on `@` live in one record, so adding a value means saving that
+  record again with the existing SPF and `MS=` values kept exactly.
 - **Local preview:** macOS blocks tools started by the app from reading
   `~/Desktop`, so preview from a copy outside Desktop.
