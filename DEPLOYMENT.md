@@ -132,6 +132,16 @@ Edit, commit, push to `main`. GitHub Pages rebuilds in about a minute.
   (`OAUTH_APP.APP_CREATE`), and the drag-and-drop page creates an unclaimed site
   that expires after an hour unless claimed. Wix only makes sense if non-technical
   people will edit in its visual editor.
+- **Wix, second attempt (2026-12-03): the upload works.** Wix's code sandbox
+  can't reach GitHub, but Wix's media importer can. Import
+  `https://codeload.github.com/outout/volnay-site/zip/refs/heads/main` into the
+  Wix site's Media (as `application/zip`), get a download URL for it inside
+  Wix, unzip, keep only `index.html`, `Main.dc.html`, `favicon.ico`,
+  `support.js`, `vendor/`, `assets/`, and drop them on the Wix headless site
+  "Volnay Therapeutics" (`dd7c7098-13d6-4fe3-bd07-0bddcac62d2f`). It is live at
+  https://headless-jzliituuaqb-jabukenet-1409.wix-site-host.com/. Putting
+  `volnaytx.com` on it needs a Premium plan on that site; today the plan and the
+  domain are on the old Wix Studio site "volnay".
 - **Single-file build** (`tools/build_single.py` → `dist/index.html`) inlines
   scripts and images, for hosts that take one file. When inlining scripts, the
   text `<!--`, `<script` and `<x-dc` inside them must be escaped, or the page
