@@ -1856,7 +1856,7 @@ class Component extends DCLogic {
       const lines = [];
       if (name) lines.push('Name: ' + name);
       lines.push('Email: ' + email, '', message);
-      const url = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+      const url = 'mailto:' + TO + '?cc=aramamurthy@volnaytx.com&subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
       // Send straight to the inbox through FormSubmit (no account needed; the very first
       // message triggers a one-time activation email to TO). If sending fails for any
       // reason, the visitor is offered the pre-filled email draft instead.
