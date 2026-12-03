@@ -1666,20 +1666,24 @@ html.vn-js .hero{--lo:var(--sq)}
 <div class="sx-pipe">
 <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
 <div class="vd-overlay" onMouseDown="{{ backdrop }}" onKeyDown="{{ onKey }}">
-<div class="vd-card" role="dialog" aria-modal="true" aria-labelledby="vd-title">
+<div class="vd-card" role="dialog" aria-modal="true" aria-label="{{ active.name }}">
 <button class="vd-close" type="button" aria-label="Close" autoFocus="{{ true }}" onClick="{{ close }}">×</button>
 <div class="vd-grid">
 <div>
 <div class="vd-logo-box"><img src="{{ active.logo }}" alt="{{ active.name }}"></div>
 <div class="vd-kick"><span>{{ active.kicker }}</span><span class="st {{ active.stCls }}">{{ active.stage }}</span></div>
+<sc-if value="{{ active.full }}" hint-placeholder-val="{{ true }}">
 <div class="vd-area">{{ active.name }} - {{ active.area }}</div>
 <h2 class="vd-name" id="vd-title">{{ active.tag }}</h2>
 <p class="vd-body">{{ active.body }}</p>
+</sc-if>
 </div>
 <div>
+<sc-if value="{{ active.full }}" hint-placeholder-val="{{ true }}">
 <ul class="vd-points">
 <sc-for list="{{ active.points }}" as="pt" hint-placeholder-count="3"><li>{{ pt }}</li></sc-for>
 </ul>
+</sc-if>
 <div class="vd-btns">
 <sc-if value="{{ active.hasSite }}" hint-placeholder-val="{{ false }}"><a class="btn" href="{{ active.site }}" target="_blank" rel="noopener">Visit the website ↗</a></sc-if>
 <button class="btn ghost" type="button" onClick="{{ close }}">Close</button>
@@ -1769,13 +1773,13 @@ class Component extends DCLogic {
         area: 'Autoimmune disease', stage: 'Preclinical', held: 'Wholly owned', site: 'https://www.envira.bio/',
         desc: '',
         tag: 'Unleashing cellular intelligence, in vivo',
-        body: 'Envira is developing in vivo CAR T-cell therapies for autoimmune disease, delivered directly in the patient by a precision-targeted vector and designed for a deep, durable immune reset.',
-        points: ['In vivo CAR T, with no ex vivo cell manufacturing', 'Broad potential across autoimmune diseases', 'Clear path to early clinical proof of concept'] },
+        body: 'Envira is developing in vivo CAR T-cell therapies for autoimmune disease, delivered directly in the patient by a precision-targeted vector designed for a deep, durable immune reset.',
+        points: ['Broad potential across autoimmune diseases', 'Clear path to early clinical proof of concept'] },
       { id: 'trutina', group: 'newco', name: 'Trutina', logo: './assets/68c66d287d38d0c244bd74a2d9c940b5.png', logoCls: '',
         area: 'Autoimmune and inflammatory disease', stage: 'Preclinical', held: 'Joint venture', site: 'https://volnaytx.com/' /* placeholder: swap for the company's own site */,
         desc: '',
         tag: 'Targeting pathogenic inflammation with precision-engineered Tregs',
-        body: 'Trutina is developing in vivo engineered regulatory T cells (Tregs) that act at sites of active inflammation and restore immune balance, rather than suppressing the immune system across the board.',
+        body: 'Trutina is developing in vivo-engineered Tregs designed to induce immune tolerance at sites of inflammation, while avoiding the liabilities of systemic immunosuppression.',
         points: ['Engineered Tregs generated in vivo', 'Designed to act where inflammation is active', 'Broad potential across inflammatory diseases'] },
       { id: 'invivo', group: 'platform', name: 'In vivo', logo: './assets/invivo-logo-centered.png', logoCls: '',
         area: 'Targeted gene delivery', stage: 'Preclinical proof of concept', held: 'Volnay platform', site: 'https://volnaytx.com/' /* placeholder: swap for the company's own site */,
@@ -1785,10 +1789,10 @@ class Component extends DCLogic {
         points: ['Precision-targeted delivery to selected immune cells', 'Systemic dosing, no ex vivo manipulation', 'Plug-and-play across Volnay programs'] },
       { id: 'kolo', group: 'platform', name: 'Kolo', logo: './assets/kolo-logo-horizontal.png', logoCls: '',
         area: 'Bedside cell engineering', stage: 'Preclinical proof of concept', held: 'Volnay platform, NewCo in formation', site: 'https://volnaytx.com/' /* placeholder: swap for the company's own site */,
-        desc: 'Gene delivery as a hospital procedure',
-        tag: 'Gene delivery as a hospital procedure',
-        body: 'Kolo is the company forming around Volnay’s bedside platform: closed-loop cell selection, rapid transduction and wash, completed in a single hospital visit instead of a multi-week manufacturing cycle. No cleanrooms and no cold chain.',
-        points: ['Under four hours from blood to reinfusion', 'Hospital-native, with a sharply lower cost of goods', 'First-in-human planned with an academic partner'] },
+        desc: 'CAR-T as a hospital procedure',
+        tag: 'CAR-T as a hospital procedure',
+        body: 'Kolo brings CAR-T manufacturing directly to the patient’s bedside. Within a single hospital visit, a patient’s cells are collected, engineered, and returned in one seamless, closed-loop procedure.',
+        points: ['Under four hours from blood to reinfusion', 'Hospital-native, with a dramatically lower cost of goods', 'First-in-human planned with an academic partner'] },
       { id: 'chickadee', group: 'platform', name: 'Chickadee', logo: './assets/fd1abe4fc11bc5733cebf9d4c8b2da41.png', logoCls: 'wm',
         area: 'Drug development superintelligence', stage: 'Deployment', held: 'Volnay platform', site: 'https://chickadeebio.ai/',
         desc: 'Decision intelligence for drug development',
@@ -1801,13 +1805,13 @@ class Component extends DCLogic {
         tag: 'Attacking solid tumors with Programmable Immune Reactive Cells',
         body: 'Unikum applies programmable immune reactive cells to solid tumors, where conventional CAR-T has struggled with access and persistence.',
         points: ['TROP2-directed lead program', 'Patent family granted in multiple jurisdictions', 'Grant-funded preclinical work'] },
-      { id: 'march', group: 'affiliate', name: 'March Biosciences', logo: './assets/c7a66adb9de0ed7ae8530b3d810369bc.png', logoCls: '',
+      { id: 'march', group: 'affiliate', name: 'March Biosciences', minimal: true, logo: './assets/c7a66adb9de0ed7ae8530b3d810369bc.png', logoCls: '',
         area: 'Oncology - T-cell malignancies', stage: 'Clinical', held: 'Affiliated venture', site: 'https://volnaytx.com/' /* placeholder: swap for the company's own site */,
         desc: 'CAR-T therapies that eliminate pathogenic T cells',
         tag: 'Precision-engineered CAR T-cell therapies against pathogenic T cells',
         body: 'March Biosciences develops CAR T-cell therapies that selectively eliminate pathogenic T cells, a population that has been difficult to target without destroying healthy immunity.',
         points: ['Lead program in T-cell lymphoma', 'Clinical stage', 'Independently financed'] },
-      { id: 'alaya', group: 'affiliate', name: 'Alaya.bio', logo: './assets/f8266a256f1845dee4ab816f713feac0.png', logoCls: '',
+      { id: 'alaya', group: 'affiliate', name: 'Alaya.bio', minimal: true, logo: './assets/f8266a256f1845dee4ab816f713feac0.png', logoCls: '',
         area: 'Polymeric in vivo gene delivery', stage: 'Preclinical', held: 'Affiliated venture', site: 'https://volnaytx.com/' /* placeholder: swap for the company's own site */,
         desc: 'Polymeric gene delivery for in situ cell reprogramming',
         tag: 'A polymeric delivery platform for selective in situ cellular reprogramming',
@@ -1828,7 +1832,7 @@ class Component extends DCLogic {
       open: () => this.setState({ open: v.id })
     }));
     const cur = s.open ? V.filter((v) => v.id === s.open)[0] : null;
-    const active = cur ? Object.assign({}, cur, { kicker: K[cur.group], hasSite: !!cur.site, stCls: cur.stage === 'Clinical' ? 'is-clin' : '' }) : null;
+    const active = cur ? Object.assign({}, cur, { kicker: K[cur.group], hasSite: !!cur.site, full: !cur.minimal, stCls: cur.stage === 'Clinical' ? 'is-clin' : '' }) : null;
     const close = () => this.setState({ open: null });
     // contact: pop-up form that opens a pre-filled email
     const errors = s.errors || {};
