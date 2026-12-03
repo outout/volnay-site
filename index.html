@@ -915,6 +915,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .sx-contact .chero-grid{flex:1;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:var(--gut);align-items:end}
 .sx-contact .c-side{padding-bottom:14px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px}
 .sx-contact .c-k{font-size:11px;font-weight:600;letter-spacing:.14em;color:rgba(242,239,233,.72)}
+.sx-contact .c-k2{margin-top:22px}
+.sx-contact .c-mail{display:table;margin-top:8px;margin-bottom:22px;font-size:20px;letter-spacing:-.01em;color:#F2EFE9;text-decoration:none;border-bottom:1px solid rgba(242,239,233,.35)}
+.sx-contact .c-mail:hover{border-bottom-color:#F2EFE9}
 .sx-contact .c-addr{margin-top:10px;font-style:normal;font-size:26px;line-height:1.25;letter-spacing:-.02em;color:#F2EFE9}
 .sx-contact .c-h1{margin:0;font-weight:500;font-size:clamp(64px,11vw,168px);line-height:.92;letter-spacing:-.05em;color:#F2EFE9}
 .sx-contact .gradC{display:inline-block;background-image:linear-gradient(98deg,#8FB3FF 0%,#B98BF0 46%,#E08BD8 100%);
@@ -1460,7 +1463,7 @@ html.vn-js .hero{--lo:var(--sq)}
 <span class="abk-dot" aria-hidden="true"></span>
 <p class="abk-n">03 - THE VOLNAY MODEL</p>
 <h3 class="abk-h">We work at the barrier</h3>
-<p class="abk-b">Volnay builds companies at the research-to-clinic transition. We derisk the programs towards clinical proof of concept (PoC), and ensure quality, speed &amp; market viability.</p>
+<p class="abk-b">Volnay builds companies at the research-to-clinic transition. We derisk the programs towards clinical proof of concept, and ensure quality, speed &amp; market viability.</p>
 </li>
 </ol>
 <figure class="lxs is-drawn no-grid ab-funnel" role="img" aria-label="A funnel across the development stages: a tall mouth at discovery narrows to a thin thread inside preclinical work and runs on to approval. The two stages Volnay works in, preclinical and Phase I/II, are shaded and ruled on the axis. The three points above the chart describe what it shows.">
@@ -1484,7 +1487,7 @@ html.vn-js .hero{--lo:var(--sq)}
 <!-- the barrier, marked where the waist closes -->
 <text class="fnl-u" x="360" y="414">TRANSLATION</text>
 <text class="fnl-u" x="360" y="432">BARRIER</text>
-<text class="fnl-u" x="706" y="422">PoC ◆</text>
+<text class="fnl-u" x="706" y="422">PROOF OF CONCEPT ◆</text>
 <text class="fnl-k fnl-acc" x="1044" y="374">FEW REACH</text>
 <text class="fnl-k fnl-acc" x="1044" y="392">PATIENTS</text>
 <!-- stage axis: five columns, with the two we work in ruled in purple -->
@@ -1493,7 +1496,7 @@ html.vn-js .hero{--lo:var(--sq)}
 <g stroke="#DED8CF" stroke-width="1"><path d="M60 600 V672M302 600 V672M544 600 V672M786 600 V672M1028 600 V672M1272 600 V672"></path></g>
 <text class="fnl-s" x="74" y="628">Discovery</text><text class="fnl-k" x="74" y="652">TARGET &amp; LEAD</text>
 <g class="fn-st"><text class="fnl-s fnl-acc" x="316" y="628">Preclinical</text><text class="fnl-k fnl-acc" x="316" y="652">IND-ENABLING</text></g>
-<g class="fn-st fn-st2"><text class="fnl-s fnl-acc" x="558" y="628">Ph I/II</text><text class="fnl-k fnl-acc" x="558" y="652">HUMAN TRANSLATION</text></g>
+<g class="fn-st fn-st2"><text class="fnl-s fnl-acc" x="558" y="628">Phase I/II</text><text class="fnl-k fnl-acc" x="558" y="652">HUMAN TRANSLATION</text></g>
 <text class="fnl-s" x="800" y="628">Pivotal</text><text class="fnl-k" x="800" y="652">CONFIRMATORY</text>
 <text class="fnl-s" x="1042" y="628">Approval</text><text class="fnl-k" x="1042" y="652">MARKET</text>
 </svg>
@@ -1558,7 +1561,7 @@ html.vn-js .hero{--lo:var(--sq)}
 <p class="p-k">STRATEGIC INVESTORS - ACADEMIC MEDICAL CENTERS</p>
 <ul class="inv-grid">
 <li class="inv-t"><img src="./assets/e4452796fbddd14e8538d091b9eeadc2.png" alt="Mayo Clinic"></li>
-<li class="inv-t"><img src="./assets/9fdb4f54ea25589bf9c3abeb03a5fec5.png" alt="Cedars-Sinai" style="max-height:64px"></li>
+<li class="inv-t"><img src="./assets/cedars-sinai-logo.png" alt="Cedars-Sinai" style="max-height:88px"></li>
 <li class="inv-t"><img src="./assets/cf86a5bf4c730355941041780139410a.png" alt="CU Healthcare Innovation Fund, CU Anschutz"></li>
 </ul>
 <p class="p-k">STRATEGIC INVESTORS - BIOTECH NETWORK</p>
@@ -1642,6 +1645,8 @@ html.vn-js .hero{--lo:var(--sq)}
 <div class="c-side">
 <p class="c-k">OFFICE</p>
 <address class="c-addr">700 Main Street<br>Cambridge, MA 02139</address>
+<p class="c-k c-k2">EMAIL</p>
+<a class="c-mail" href="mailto:aramamurthy@volnaytx.com">aramamurthy@volnaytx.com</a>
 <button class="btn" type="button" onClick="{{ openGeneral }}">Contact us <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></button>
 </div>
 </div>
@@ -1860,7 +1865,7 @@ class Component extends DCLogic {
       fetch('https://formsubmit.co/ajax/' + TO, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ name: name || '(not given)', email: email, message: message, _subject: subject, _template: 'table', _captcha: 'false' })
+        body: JSON.stringify({ name: name || '(not given)', email: email, message: message, _cc: 'aramamurthy@volnaytx.com', _subject: subject, _template: 'table', _captcha: 'false' })
       }).then((r) => r.json().then((j) => ({ ok: r.ok, j: j })))
         .then((res) => { if (res.ok && (res.j.success === true || res.j.success === 'true')) this.setState({ status: 'sent' }); else throw new Error('not sent'); })
         .catch(() => this.setState({ status: 'failed' }));
@@ -1972,6 +1977,29 @@ class Component extends DCLogic {
   addEventListener('scroll',on,{passive:true}); addEventListener('resize',on);
   setInterval(function(){ last=null; on(); },1500); /* re-applies if the page redraws its header */
   on();
+})();
+</script>
+<script>
+/* Opening the page at #section: the page builds itself after the browser has
+   tried to scroll there. Keep the section in place until the layout settles
+   (up to 8 seconds), and stop as soon as the visitor scrolls themselves. */
+(function(){
+  var id=decodeURIComponent(location.hash.slice(1)); if(!id) return;
+  var done=false, t0=Date.now(), good=0;
+  function stop(){ done=true; }
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(e){ addEventListener(e,stop,{once:true,passive:true}); });
+  (function tick(){
+    if(done || Date.now()-t0>8000) return;
+    var el=document.getElementById(id);
+    if(el && el.offsetParent!==null){
+      var pad=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+      var off=el.getBoundingClientRect().top-pad;
+      var atEnd=innerHeight+scrollY>=document.documentElement.scrollHeight-2;
+      if(Math.abs(off)>2 && !(atEnd && off>0)){ scrollTo({top:scrollY+off,behavior:'instant'}); good=0; }
+      else if(++good>40) return;   /* in place for ~0.7 s: settled */
+    }
+    requestAnimationFrame(tick);
+  })();
 })();
 </script>
 </body>
