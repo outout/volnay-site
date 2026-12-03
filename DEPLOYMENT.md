@@ -21,8 +21,10 @@ those two records. A Wix copy of the new site also exists (see Lessons learned).
 
 | Site | Repo (public, Pages on) | Address today | Local folder | Domain |
 | --- | --- | --- | --- | --- |
-| Armyla | `outout/armyla-site` | https://www.armyla.bio/ | `armyla-site/` | `www.armyla.bio`, live since 2026-12-03 |
-| Envira | `outout/envira-site` | https://www.envira.bio/ | `envira-site/` | `www.envira.bio`, live since 2026-12-03 |
+| Armyla (trimmed: hero + contact) | `outout/armyla-bio` | https://www.armyla.bio/ | `armyla-site/`, branch `live` (remote `live`) | `www.armyla.bio` |
+| Armyla (full, for review) | `outout/armyla-site` | https://outout.github.io/armyla-site/ | `armyla-site/`, branch `main` | none |
+| Envira (trimmed: hero + contact) | `outout/envira-bio` | https://www.envira.bio/ | `envira-site/`, branch `live` (remote `live`) | `www.envira.bio` |
+| Envira (full, for review) | `outout/envira-site` | https://outout.github.io/envira-site/ | `envira-site/`, branch `main` | none |
 | Trutina | `outout/trutina-site` | https://outout.github.io/trutina-site/ | `trutina-site/` | to be decided |
 
 Made public on 2026-11-30 so the team can review before any DNS change. Each
@@ -164,6 +166,16 @@ Edit, commit, push to `main`. GitHub Pages rebuilds in about a minute.
   `www` → `outout.github.io`. Neither has email records. Wix now shows "Your
   domain is set to point away from Wix" on armyla.bio; that is expected, don't
   click "Try Again".
+- **Two versions per subsite (2026-12-03).** The public domains show a trimmed
+  page (hero and contact only; the other sections carry `data-hide` and one CSS
+  rule hides them, nothing deleted). The full page stays at the old github.io
+  address for review. A Pages site serves one address, so each version has its
+  own repo: in the local folder, branch `main` → `origin` (`<name>-site`, full)
+  and branch `live` → remote `live` (`<name>-bio`, trimmed, with the domain).
+  Edit the trimmed site with `git switch live`, commit, `git push live live:main`;
+  the full one on `main` with `git push origin main`. Moving a domain between
+  repos: remove it from the old repo first (`-F cname=null`), then set it on the
+  new one; the site is briefly down while GitHub issues the certificate.
 - **Subsite repos need `!CNAME` in their allow-list `.gitignore`**, or
   `tools/domain.sh` can't commit the CNAME file (it now uses `git add -f`).
 - **Local preview:** macOS blocks tools started by the app from reading
