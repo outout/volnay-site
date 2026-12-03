@@ -25,7 +25,13 @@ those two records. A Wix copy of the new site also exists (see Lessons learned).
 | Armyla (full, for review) | `outout/armyla-site` | https://outout.github.io/armyla-site/ | `armyla-site/`, branch `main` | none |
 | Envira (trimmed: hero + contact) | `outout/envira-bio` | https://www.envira.bio/ | `envira-site/`, branch `live` (remote `live`) | `www.envira.bio` |
 | Envira (full, for review) | `outout/envira-site` | https://outout.github.io/envira-site/ | `envira-site/`, branch `main` | none |
-| Trutina | `outout/trutina-site` | https://outout.github.io/trutina-site/ | `trutina-site/` | to be decided |
+| Trutina (trimmed: hero + contact, no top nav) | `outout/trutina-bio` | https://outout.github.io/trutina-bio/ | `trutina-site/`, branch `live` (remote `live`) | to be decided |
+| Trutina (full, for review) | `outout/trutina-site` | https://outout.github.io/trutina-site/ | `trutina-site/`, branch `main` | none |
+
+Trutina's domains are not in Wix: `trutinapharma.com` has Squarespace DNS
+(Google email, no website records) and `trutina.bio` has GoDaddy DNS (parked,
+Rackspace email). Point whichever is chosen at the DNS provider it already uses,
+and keep its MX/TXT records.
 
 Made public on 2026-11-30 so the team can review before any DNS change. Each
 local folder is its own git repo and is ignored by the Volnay repo. A
