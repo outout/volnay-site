@@ -22,7 +22,7 @@ case $MODE in
   on)
     printf '%s\n' "$DOMAIN" > CNAME
     for f in $HTML; do sed -i '' "s#$GH_URL#$DOMAIN_URL#g" "$f"; done
-    git add CNAME $HTML
+    git add -f CNAME $HTML   # -f: the subsite repos ignore everything not on their allow-list
     git commit -m "Serve from $DOMAIN"
     git pull -q --rebase --autostash origin HEAD && git push origin HEAD
     gh api -X PUT "repos/$REPO/pages" -f cname="$DOMAIN" >/dev/null ;;
