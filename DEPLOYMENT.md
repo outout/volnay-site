@@ -7,10 +7,15 @@ learned getting here. The same steps apply to the subsidiary sites.
 
 | Site | Hosting | Address today | Custom domain |
 | --- | --- | --- | --- |
-| Volnay | GitHub Pages, repo `outout/volnay-site`, branch `main`, root folder | https://outout.github.io/volnay-site/ | `www.volnaytx.com`, switched off until the team approves |
+| Volnay | GitHub Pages, repo `outout/volnay-site`, branch `main`, root folder | https://www.volnaytx.com/ (github.io redirects there) | `www.volnaytx.com`, live since 2026-12-03, HTTPS enforced |
 
-`volnaytx.com` itself still serves the old Wix editor site. Its DNS is managed
-in Wix (Wix nameservers) and its email runs on Microsoft 365.
+`volnaytx.com` moved from the old Wix Studio site to GitHub Pages on 2026-12-03:
+in Wix DNS the `@` A records went from Wix (`185.230.63.171`, `.186`, `.107`) to
+GitHub's four addresses, and `www` from `cdn3.wixdns.net` to `outout.github.io`.
+DNS is still managed in Wix (Wix nameservers) and email still runs on Microsoft
+365, untouched. The old Wix site "volnay" still holds the domain assignment and
+the Premium plan but no longer receives visitors. To go back to it, restore
+those two records. A Wix copy of the new site also exists (see Lessons learned).
 
 ### Subsidiary sites (public on github.io for team review; no domain yet)
 
@@ -42,7 +47,7 @@ was switched to the same approach.)
 To take a site offline again: `gh api -X DELETE repos/outout/<repo>/pages`, and
 optionally `gh repo edit outout/<repo> --visibility private --accept-visibility-change-consequences`.
 
-## Going live on the domain (when approved)
+## Going live on the domain (done for Volnay on 2026-12-03; the steps, for reference)
 
 Do both halves in one sitting: once GitHub has the domain, the github.io
 address redirects to it, so the site is unreachable until DNS points at GitHub.
