@@ -1858,13 +1858,19 @@ class Component extends DCLogic {
       // reason, the visitor is offered the pre-filled email draft instead.
       if (s.status === 'sending') return;
       this.setState({ errors: {}, status: 'sending', mailto: url });
+      // FormSubmit can stall for half a minute or more: give it 12 seconds, then
+      // offer the pre-filled email draft instead of a button stuck on "Sending…".
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = setTimeout(() => { if (ctrl) ctrl.abort(); if (this.state.status === 'sending') this.setState({ status: 'failed' }); }, 12000);
       fetch('https://formsubmit.co/ajax/' + TO, {
         method: 'POST',
+        signal: ctrl ? ctrl.signal : undefined,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ name: name || '(not given)', email: email, message: message, _cc: 'aramamurthy@volnaytx.com', _subject: subject, _template: 'table', _captcha: 'false' })
       }).then((r) => r.json().then((j) => ({ ok: r.ok, j: j })))
-        .then((res) => { if (res.ok && (res.j.success === true || res.j.success === 'true')) this.setState({ status: 'sent' }); else throw new Error('not sent'); })
-        .catch(() => this.setState({ status: 'failed' }));
+        .then((res) => { if (res.ok && (res.j.success === true || res.j.success === 'true')) { if (this.state.status === 'sending') this.setState({ status: 'sent' }); } else throw new Error('not sent'); })
+        .catch(() => { if (this.state.status === 'sending') this.setState({ status: 'failed' }); })
+        .finally(() => clearTimeout(timer));
     };
     return {
       fAllOn: on('all'), fAllCls: cls('all'), nAll: count('all'), pickAll: pick('all'),
