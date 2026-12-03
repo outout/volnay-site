@@ -21,8 +21,8 @@ those two records. A Wix copy of the new site also exists (see Lessons learned).
 
 | Site | Repo (public, Pages on) | Address today | Local folder | Domain |
 | --- | --- | --- | --- | --- |
-| Armyla | `outout/armyla-site` | https://outout.github.io/armyla-site/ | `armyla-site/` | to be decided |
-| Envira | `outout/envira-site` | https://outout.github.io/envira-site/ | `envira-site/` | to be decided |
+| Armyla | `outout/armyla-site` | https://www.armyla.bio/ | `armyla-site/` | `www.armyla.bio`, live since 2026-12-03 |
+| Envira | `outout/envira-site` | https://www.envira.bio/ | `envira-site/` | `www.envira.bio`, live since 2026-12-03 |
 | Trutina | `outout/trutina-site` | https://outout.github.io/trutina-site/ | `trutina-site/` | to be decided |
 
 Made public on 2026-11-30 so the team can review before any DNS change. Each
@@ -157,5 +157,14 @@ Edit, commit, push to `main`. GitHub Pages rebuilds in about a minute.
   CNAME, and a CNAME can't share its name with any other record. In Wix, all
   TXT values on `@` live in one record, so adding a value means saving that
   record again with the existing SPF and `MS=` values kept exactly.
+- **armyla.bio and envira.bio live in Arun's Wix account** (not the Volnay one),
+  so the Wix connector can't reach them. On 2026-12-03 their records were
+  changed by hand in the Wix dashboard (signed in as Arun in the app's browser):
+  the three Wix A records edited to GitHub's addresses plus a fourth added, and
+  `www` → `outout.github.io`. Neither has email records. Wix now shows "Your
+  domain is set to point away from Wix" on armyla.bio; that is expected, don't
+  click "Try Again".
+- **Subsite repos need `!CNAME` in their allow-list `.gitignore`**, or
+  `tools/domain.sh` can't commit the CNAME file (it now uses `git add -f`).
 - **Local preview:** macOS blocks tools started by the app from reading
   `~/Desktop`, so preview from a copy outside Desktop.
