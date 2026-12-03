@@ -25,7 +25,7 @@ those two records. A Wix copy of the new site also exists (see Lessons learned).
 | Armyla (full, for review) | `outout/armyla-site` | https://outout.github.io/armyla-site/ | `armyla-site/`, branch `main` | none |
 | Envira (trimmed: hero + contact) | `outout/envira-bio` | https://www.envira.bio/ | `envira-site/`, branch `live` (remote `live`) | `www.envira.bio` |
 | Envira (full, for review) | `outout/envira-site` | https://outout.github.io/envira-site/ | `envira-site/`, branch `main` | none |
-| Trutina (trimmed: hero + contact, no top nav) | `outout/trutina-bio` | https://outout.github.io/trutina-bio/ | `trutina-site/`, branch `live` (remote `live`) | to be decided |
+| Trutina (trimmed: hero + contact, no top nav) | `outout/trutina-bio` | https://www.trutinapharma.com/ | `trutina-site/`, branch `live` (remote `live`) | `www.trutinapharma.com`, live since 2026-12-03 (Squarespace DNS); HTTPS pending certificate |
 | Trutina (full, for review) | `outout/trutina-site` | https://outout.github.io/trutina-site/ | `trutina-site/`, branch `main` | none |
 
 Trutina's domains are not in Wix: `trutinapharma.com` has Squarespace DNS
