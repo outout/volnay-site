@@ -27,7 +27,7 @@ those two records. A Wix copy of the new site also exists (see Lessons learned).
 | Envira (full, for review) | `outout/envira-site` | https://outout.github.io/envira-site/ | `envira-site/`, branch `main` | none |
 | Trutina (trimmed: hero + contact, no top nav) | `outout/trutina-bio` | https://www.trutinapharma.com/ | `trutina-site/`, branch `live` (remote `live`) | `www.trutinapharma.com`, live since 2026-12-03 (Squarespace DNS), HTTPS enforced |
 | Trutina (full, for review) | `outout/trutina-site` | https://outout.github.io/trutina-site/ | `trutina-site/`, branch `main` | none |
-| Kolo (single page: dial loader, hero, Our goal/contact) | `outout/kolo-bio` | https://www.kolo-bio.com/ | `kolo-site/`, branch `main` | `www.kolo-bio.com`, live since 2026-12-04 (Wix DNS, Arun's account), HTTPS enforced |
+| Kolo (single page: dial loader, hero, How it works, Where KOLO fits, Platform applications, Our goal/contact) | `outout/kolo-bio` | https://www.kolo-bio.com/ | `kolo-site/`, branch `main` | `www.kolo-bio.com`, live since 2026-12-04 (Wix DNS, Arun's account), HTTPS enforced |
 
 Trutina's domains are not in Wix: `trutinapharma.com` has Squarespace DNS
 (Google email, no website records) and `trutina.bio` has GoDaddy DNS (parked,
@@ -176,7 +176,21 @@ Edit, commit, push to `main`. GitHub Pages rebuilds in about a minute.
   from `cdn3.wixdns.net` to `outout.github.io`. Restore those to switch back.
   Kolo has one version only (no separate full/trimmed repos). Built from the
   Claude Design bundle `Kolo — Homepage.html`: Hero A, the "Our goal" block and
-  the Hero B dial (used as the page loader).
+  the Hero B dial (used as the page loader). On 2026-12-04 the bundle's body
+  sections were added between the hero and "Our goal": How it works (`#how`),
+  Where KOLO fits (`#science`, comparison table) and Platform applications
+  (`#applications`). They came from the bundle's full homepage board as a
+  template with `{{…}}` placeholders and `sc-` tags; these were converted to
+  plain HTML, with a small script for the How it works stage picker (arc,
+  highlighted stage, "Clinical advantage" list). The design's lying patient in
+  How it works was swapped for the seated patient used in the hero.
+- **Kolo top bar and favicon (2026-12-04).** The logo is 44px tall on desktop
+  and 34px on phones, with 5px of padding in the bar. Rules on `header nav` must
+  be written `header nav.wrap`, or the `.wrap` padding rule wins and drops them;
+  the 560px media query sets only side padding for the same reason. The favicon
+  is the ring alone, cut from the left 242px of `assets/kolo-logo.png`
+  (32, 48 and 192px plus a 180px Apple touch icon). Note that `sips --cropOffset 0 0`
+  is ignored and crops from the centre; `1 1` works.
 - **armyla.bio and envira.bio live in Arun's Wix account** (not the Volnay one),
   so the Wix connector can't reach them. On 2026-12-03 their records were
   changed by hand in the Wix dashboard (signed in as Arun in the app's browser):
