@@ -27,6 +27,7 @@ those two records. A Wix copy of the new site also exists (see Lessons learned).
 | Envira (full, for review) | `outout/envira-site` | https://outout.github.io/envira-site/ | `envira-site/`, branch `main` | none |
 | Trutina (trimmed: hero + contact, no top nav) | `outout/trutina-bio` | https://www.trutinapharma.com/ | `trutina-site/`, branch `live` (remote `live`) | `www.trutinapharma.com`, live since 2026-12-03 (Squarespace DNS); HTTPS pending certificate |
 | Trutina (full, for review) | `outout/trutina-site` | https://outout.github.io/trutina-site/ | `trutina-site/`, branch `main` | none |
+| Kolo (single page: dial loader, hero, Our goal/contact) | `outout/kolo-bio` | https://www.kolo-bio.com/ | `kolo-site/`, branch `main` | `www.kolo-bio.com`, live since 2026-12-04 (Wix DNS, Arun's account) |
 
 Trutina's domains are not in Wix: `trutinapharma.com` has Squarespace DNS
 (Google email, no website records) and `trutina.bio` has GoDaddy DNS (parked,
@@ -165,6 +166,13 @@ Edit, commit, push to `main`. GitHub Pages rebuilds in about a minute.
   CNAME, and a CNAME can't share its name with any other record. In Wix, all
   TXT values on `@` live in one record, so adding a value means saving that
   record again with the existing SPF and `MS=` values kept exactly.
+- **kolo-bio.com is also in Arun's Wix account** (unassigned domain, no email
+  records). On 2026-12-04 the three Wix A records (`185.230.63.171`, `.186`,
+  `.107`) were edited to GitHub's addresses plus a fourth added, and `www` changed
+  from `cdn3.wixdns.net` to `outout.github.io`. Restore those to switch back.
+  Kolo has one version only (no separate full/trimmed repos). Built from the
+  Claude Design bundle `Kolo — Homepage.html`: Hero A, the "Our goal" block and
+  the Hero B dial (used as the page loader).
 - **armyla.bio and envira.bio live in Arun's Wix account** (not the Volnay one),
   so the Wix connector can't reach them. On 2026-12-03 their records were
   changed by hand in the Wix dashboard (signed in as Arun in the app's browser):
