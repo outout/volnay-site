@@ -25,9 +25,9 @@ those two records. A Wix copy of the new site also exists (see Lessons learned).
 | Armyla (full, for review) | `outout/armyla-site` | https://outout.github.io/armyla-site/ | `armyla-site/`, branch `main` | none |
 | Envira (trimmed: hero + contact) | `outout/envira-bio` | https://www.envira.bio/ | `envira-site/`, branch `live` (remote `live`) | `www.envira.bio` |
 | Envira (full, for review) | `outout/envira-site` | https://outout.github.io/envira-site/ | `envira-site/`, branch `main` | none |
-| Trutina (trimmed: hero + contact, no top nav) | `outout/trutina-bio` | https://www.trutinapharma.com/ | `trutina-site/`, branch `live` (remote `live`) | `www.trutinapharma.com`, live since 2026-12-03 (Squarespace DNS); HTTPS pending certificate |
+| Trutina (trimmed: hero + contact, no top nav) | `outout/trutina-bio` | https://www.trutinapharma.com/ | `trutina-site/`, branch `live` (remote `live`) | `www.trutinapharma.com`, live since 2026-12-03 (Squarespace DNS), HTTPS enforced |
 | Trutina (full, for review) | `outout/trutina-site` | https://outout.github.io/trutina-site/ | `trutina-site/`, branch `main` | none |
-| Kolo (single page: dial loader, hero, Our goal/contact) | `outout/kolo-bio` | https://www.kolo-bio.com/ | `kolo-site/`, branch `main` | `www.kolo-bio.com`, live since 2026-12-04 (Wix DNS, Arun's account) |
+| Kolo (single page: dial loader, hero, Our goal/contact) | `outout/kolo-bio` | https://www.kolo-bio.com/ | `kolo-site/`, branch `main` | `www.kolo-bio.com`, live since 2026-12-04 (Wix DNS, Arun's account), HTTPS enforced |
 
 Trutina's domains are not in Wix: `trutinapharma.com` has Squarespace DNS
 (Google email, no website records) and `trutina.bio` has GoDaddy DNS (parked,
@@ -81,6 +81,10 @@ address redirects to it, so the site is unreachable until DNS points at GitHub.
 5. **HTTPS:** when GitHub has issued the certificate (minutes to an hour), tick
    "Enforce HTTPS" under the repo's Settings → Pages, or run
    `gh api -X PUT repos/outout/volnay-site/pages -F https_enforced=true`.
+   Check progress with `gh api repos/<owner>/<repo>/pages --jq .https_certificate.state`.
+   **If it is still `none` after ~30 minutes** while DNS is correct, the request
+   is stuck: remove and re-add the domain to restart it (see "Stuck HTTPS
+   certificate" below).
 6. **Check:** `https://www.volnaytx.com/` and `https://volnaytx.com/` both show
    the new site, and mail still arrives.
 
@@ -190,6 +194,18 @@ Edit, commit, push to `main`. GitHub Pages rebuilds in about a minute.
   the full one on `main` with `git push origin main`. Moving a domain between
   repos: remove it from the old repo first (`-F cname=null`), then set it on the
   new one; the site is briefly down while GitHub issues the certificate.
+- **Stuck HTTPS certificate (kolo-bio.com, 2026-12-04).** DNS was right and CAA
+  allowed Let's Encrypt, but after 30 minutes `https_certificate.state` was still
+  `none` and the `pages/health` endpoint returned only nulls. Setting the same
+  `cname` again did nothing. What worked: remove the domain and add it back,
+  ```
+  gh api -X PUT repos/outout/kolo-bio/pages -F cname=null
+  gh api -X PUT repos/outout/kolo-bio/pages -f cname=www.kolo-bio.com
+  ```
+  The state went straight to `authorization_pending` and was `approved` within
+  minutes; then `-F https_enforced=true`. GitHub commits "Delete CNAME" and
+  "Create CNAME" to the branch while doing this, so `git pull` locally afterwards.
+  The site is unreachable for a few seconds; DNS needs no change.
 - **Subsite repos need `!CNAME` in their allow-list `.gitignore`**, or
   `tools/domain.sh` can't commit the CNAME file (it now uses `git add -f`).
 - **Local preview:** macOS blocks tools started by the app from reading
