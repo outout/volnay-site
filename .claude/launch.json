@@ -4,8 +4,56 @@
     {
       "name": "volnay-static",
       "runtimeExecutable": "sh",
-      "runtimeArgs": ["-c", "cd / && exec python3 -m http.server 8931 --directory /private/tmp/claude-501/-Users-chickadee--claude-spares-spare-EVZLa3/eacb0024-f0ee-4941-ac9c-a436676a9fd9/scratchpad/site"],
+      "runtimeArgs": [
+        "-c",
+        "cd / && exec python3 -m http.server 8931 --directory /private/tmp/claude-501/-Users-chickadee--claude-spares-spare-EVZLa3/eacb0024-f0ee-4941-ac9c-a436676a9fd9/scratchpad/site"
+      ],
       "port": 8931
+    },
+    {
+      "name": "volnay-single",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd / && exec python3 -m http.server 8932 --directory /private/tmp/claude-501/-Users-chickadee--claude-spares-spare-EVZLa3/eacb0024-f0ee-4941-ac9c-a436676a9fd9/scratchpad/single"
+      ],
+      "port": 8932
+    },
+    {
+      "name": "trutina-live",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd / && exec python3 -m http.server 8933 --directory /private/tmp/claude-501/-Users-chickadee-Desktop-VolnayWebsite/a0c7601c-9d02-4206-9c57-d2afb8e7c905/scratchpad/trutina"
+      ],
+      "port": 8933
+    },
+    {
+      "name": "envira-live",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd / && exec python3 -m http.server 8934 --directory /private/tmp/claude-501/-Users-chickadee-Desktop-VolnayWebsite/a0c7601c-9d02-4206-9c57-d2afb8e7c905/scratchpad/envira"
+      ],
+      "port": 8934
+    },
+    {
+      "name": "armyla-live",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd / && exec python3 -m http.server 8933 --directory /private/tmp/claude-501/s/352950608734/scratchpad/armyla"
+      ],
+      "port": 8933
+    },
+    {
+      "name": "kolo-live",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd / && exec python3 -m http.server 8936 --directory /private/tmp/claude-501/s/446209210787/scratchpad/kolo-preview"
+      ],
+      "port": 8936
     }
   ]
 }
